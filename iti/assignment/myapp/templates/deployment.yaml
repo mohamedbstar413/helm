@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: iti-dep
+spec:
+  replicas: {{ .Values.replicaCount }}
+  selector:
+    matchLabels:
+      app: iti
+  template:
+    metadata:
+      name: iti-pod
+      labels:
+        app: iti
+    spec:
+      containers:
+        - name: nginx
+          image: nginx:latest
+          {{- include "myapp.containerResources" . | nindent 10}}
